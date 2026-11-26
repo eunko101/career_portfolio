@@ -93,6 +93,7 @@ img { max-width: 100%; height: auto; display: block; }
               padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 .block > p { margin-top: 16px; color: var(--fg2); max-width: 40em; }
 .list { margin-top: 16px; list-style: none; }
+.block > p b, .list li b { font-weight: 600; color: var(--fg1); }
 .list li { position: relative; padding: 14px 0 14px 32px; border-bottom: 1px solid var(--line2); color: var(--fg1); }
 .list li::before { content: counter(item, decimal-leading-zero); counter-increment: item; position: absolute; left: 0; top: 14px;
                    font-size: .8125rem; font-weight: 700; color: var(--fg3); letter-spacing: .02em; }
@@ -136,6 +137,33 @@ figure { margin-top: 32px; }
 figure img { border-radius: 12px; border: 1px solid var(--line); background: #fff; }
 figcaption { margin-top: 12px; font-size: .8125rem; line-height: 1.125rem; letter-spacing: .0194em; color: var(--fg2); }
 .figs { display: grid; gap: 24px; }
+
+/* AX-Level 5단계 표 (v8): 슬라이드 캡처 두 장을 대신한다. 단계마다 한 열, 행 이름은 왼쪽 칸에.
+   계단은 열 머리 위의 주황 막대 높이로 보인다 */
+.levels { margin-top: 20px; list-style: none; display: grid; grid-template-columns: 76px repeat(5, minmax(0, 1fr));
+          grid-template-rows: auto repeat(5, auto); column-gap: 0; border-top: 1px solid var(--fg1); }
+.levels > li { display: grid; grid-row: 1 / span 6; grid-template-rows: subgrid; }
+.levels .lv-head { padding: 16px 12px 16px; border-bottom: 1px solid var(--fg1); }
+.levels .lv-step { display: block; height: 40px; position: relative; }
+.levels .lv-step::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; background: var(--point); border-radius: 2px 2px 0 0; }
+.levels > li:nth-child(2) .lv-step::after { height: 6px;  opacity: .28; }
+.levels > li:nth-child(3) .lv-step::after { height: 14px; opacity: .44; }
+.levels > li:nth-child(4) .lv-step::after { height: 22px; opacity: .62; }
+.levels > li:nth-child(5) .lv-step::after { height: 30px; opacity: .8; }
+.levels > li:nth-child(6) .lv-step::after { height: 38px; opacity: 1; }
+.levels .lv-no { display: block; margin-top: 12px; font-size: .75rem; line-height: 1rem; font-weight: 700; letter-spacing: .06em; color: var(--fg3); }
+.levels .lv-name { display: block; margin-top: 4px; font-size: .9375rem; line-height: 1.375rem; font-weight: 700; letter-spacing: -.002em; }
+.levels .lv-cell { padding: 14px 12px; border-bottom: 1px solid var(--line); font-size: .8125rem; line-height: 1.25rem; letter-spacing: .0194em; color: var(--fg2); }
+.levels .lv-cell.q { color: var(--fg1); font-weight: 600; background: var(--bg2); }
+.levels .lv-cell dt { display: none; }
+.levels .lv-cell dd { margin: 0; }
+.levels > li + li { border-left: 1px solid var(--line2); }
+/* 왼쪽 행 이름 칸 */
+.levels .lv-labels .lv-head { padding-left: 0; }
+.levels .lv-labels .lv-cell { padding-left: 0; font-size: .75rem; line-height: 1rem; font-weight: 700; letter-spacing: .04em; color: var(--fg2); }
+.levels .lv-labels .lv-cell.q { background: var(--bg2); color: var(--fg1); padding-left: 8px; }
+.levels-note { margin-top: 16px; font-size: .875rem; line-height: 1.375rem; color: var(--fg2); }
+.levels-note b { color: var(--fg1); font-weight: 600; }
 
 .tools { margin-top: 16px; font-size: .8125rem; line-height: 1.125rem; letter-spacing: .0194em; color: var(--fg2); }
 
@@ -190,6 +218,19 @@ figcaption { margin-top: 12px; font-size: .8125rem; line-height: 1.125rem; lette
   .stat, .stat + .stat { padding: 20px 0; border-left: 0; }
   .stat + .stat { border-top: 1px solid var(--line); }
   .table td:first-child { width: auto; }
+  /* AX-Level 표: 좁은 화면에서는 단계마다 카드 하나 */
+  .levels { display: block; border-top: 0; }
+  .levels > li { display: block; border-top: 1px solid var(--fg1); padding-bottom: 8px; }
+  .levels > li + li { border-left: 0; margin-top: 24px; }
+  .levels .lv-labels { display: none; }
+  .levels .lv-head { display: flex; align-items: baseline; gap: 12px; padding: 14px 0 10px; border-bottom: 0; }
+  .levels .lv-step { display: none; }
+  .levels .lv-no { margin-top: 0; color: var(--point); }
+  .levels .lv-name { margin-top: 0; font-size: 1.0625rem; }
+  .levels .lv-cell { display: grid; grid-template-columns: 84px 1fr; gap: 12px; padding: 10px 0; font-size: .875rem; line-height: 1.375rem; }
+  .levels .lv-cell.q { padding: 10px 12px; border-radius: 8px; border-bottom: 0; margin-bottom: 4px; }
+  .levels .lv-cell dt { display: block; font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: var(--fg3); }
+  .levels .lv-cell.q dt { color: var(--fg2); }
   .end h2 { font-size: 1.75rem; line-height: 2.375rem; }
   .end .copy { font-size: 1.125rem; line-height: 1.625rem; }
 }
@@ -282,6 +323,11 @@ figcaption { margin-top: 12px; font-size: .8125rem; line-height: 1.125rem; lette
       <p class="meta"><b>프랑스 경제부 디지털 규제 전문 센터(PEReN)</b> · 2024.03 ~ 2024.08 · 석사 학위논문</p>
       <p class="lead">온라인 콘텐츠의 혐오 표현을 LLM이 자동으로 가려내게 하는 연구. 어떤 프롬프트 전략이 어떤 모델에서 잘 작동하는지 재는 틀이 필요했습니다.</p>
 
+      <figure>
+        <img src="images/thesis-cover.png" alt="석사 학위논문 표지. Université Paris Cité, Computational Linguistics, 제목 Hate Speech Detection with Prompting LLM, 학생 Eunkyung LEE" width="1400" height="937" loading="lazy">
+        <figcaption>석사 학위논문 표지. 인턴십 연구 보고서로 제출하고 발표 심사를 거쳤습니다(2024.06)</figcaption>
+      </figure>
+
       <div class="block">
         <h3>한 일</h3>
         <ul class="list">
@@ -299,6 +345,20 @@ figcaption { margin-top: 12px; font-size: .8125rem; line-height: 1.125rem; lette
           <li class="key"><span class="n">03</span>장황한 응답은 LLM-judge가 요약 · 재분류</li>
           <li><span class="n">04</span>정량 · 정성 평가</li>
         </ol>
+      </div>
+
+      <div class="block">
+        <h3>실험 설계</h3>
+        <p>프롬프트를 맥락 · 질문 · 판정어 · 답변 형식으로 나누고, 한 번에 한 부분만 바꿔 가며 성능을 쟀습니다. 맥락 3개와 질문 3개는 모든 조합을, 판정어는 25개를 영어 · 프랑스어로 시험했습니다.</p>
+        <figure>
+          <img src="images/prompt-components.png" alt="실험 1의 프롬프트 템플릿. 맥락, 질문, 판정어, 답변 형식 네 부분과 각 부분에서 바꿔 본 표현 목록" width="1748" height="1036" loading="lazy">
+          <figcaption>실험 1: 프롬프트를 네 부분으로 나누고 부분마다 표현을 바꿔 시험</figcaption>
+        </figure>
+        <figure>
+          <img src="images/exp1-context-question.png" alt="맥락 3개와 질문 3개의 조합별 정확도와 재현율 표" width="1682" height="638" loading="lazy">
+          <figcaption>맥락 × 질문 조합별 정확도(A) · 재현율(R)</figcaption>
+        </figure>
+        <p class="flow-note">문구를 조금 바꾸는 것은 성능에 거의 영향을 주지 않았습니다. 성능을 크게 바꾼 것은 프롬프트 전략(일반 프롬프트와 few-shot 프롬프트)이었습니다.</p>
       </div>
 
       <div class="block">
@@ -420,15 +480,60 @@ figcaption { margin-top: 12px; font-size: .8125rem; line-height: 1.125rem; lette
         </ul>
       </div>
 
-      <div class="figs">
-        <figure>
-          <img src="images/ax-level-self-check.png" alt="AX-Level 자가 진단. 레벨 1부터 5까지 단계마다 질문 하나로 조직의 단계를 확인한다" width="1866" height="918" loading="lazy">
-          <figcaption>AX-Level 자가 진단: 단계마다 질문 하나로 조직이 자기 단계를 확인</figcaption>
-        </figure>
-        <figure>
-          <img src="images/ax-level-curriculum.png" alt="AX-Level 5단계 교육 체계 표. 단계별 자가 진단 질문, 핵심 활동, 달성 가치, 주요 기술, 기반 인프라" width="1818" height="1014" loading="lazy">
-          <figcaption>AX-Level 5단계 교육 체계: 단계마다 핵심 활동 · 달성 가치 · 주요 기술 · 기반 인프라</figcaption>
-        </figure>
+      <div class="block">
+        <h3>AX-Level 5단계</h3>
+        <ol class="levels" aria-label="AX-Level 5단계: 단계마다 자가 진단 질문, 핵심 활동, 얻는 것, 주요 기술, 필요한 기반">
+          <li class="lv-labels" aria-hidden="true">
+            <div class="lv-head"><span class="lv-step"></span></div>
+            <div class="lv-cell q">자가 진단</div>
+            <div class="lv-cell">핵심 활동</div>
+            <div class="lv-cell">얻는 것</div>
+            <div class="lv-cell">주요 기술</div>
+            <div class="lv-cell">필요한 기반</div>
+          </li>
+          <li>
+            <div class="lv-head"><span class="lv-step"></span><span class="lv-no">LEVEL 1</span><span class="lv-name">AI 도구 활용</span></div>
+            <dl class="lv-cell q"><dt>자가 진단</dt><dd>구성원이 ChatGPT 같은 범용 AI 도구를 업무에 쓰고 있나요?</dd></dl>
+            <dl class="lv-cell"><dt>핵심 활동</dt><dd>생성형 AI 도구 도입과 활용 교육</dd></dl>
+            <dl class="lv-cell"><dt>얻는 것</dt><dd>업무 효율 향상, 구성원의 AI 리터러시</dd></dl>
+            <dl class="lv-cell"><dt>주요 기술</dt><dd>생성형 AI, LLM(대규모 언어 모델)</dd></dl>
+            <dl class="lv-cell"><dt>필요한 기반</dt><dd>별도 인프라 없이 시작</dd></dl>
+          </li>
+          <li>
+            <div class="lv-head"><span class="lv-step"></span><span class="lv-no">LEVEL 2</span><span class="lv-name">사내 지식 기반 AI</span></div>
+            <dl class="lv-cell q"><dt>자가 진단</dt><dd>사내 문서와 데이터로 답하는 챗봇이나 검색 시스템이 있나요?</dd></dl>
+            <dl class="lv-cell"><dt>핵심 활동</dt><dd>사내 문서 기반 RAG(검색 증강 생성) 구축</dd></dl>
+            <dl class="lv-cell"><dt>얻는 것</dt><dd>쌓아 둔 지식의 활용, 빠른 의사결정</dd></dl>
+            <dl class="lv-cell"><dt>주요 기술</dt><dd>RAG, AI 챗봇</dd></dl>
+            <dl class="lv-cell"><dt>필요한 기반</dt><dd>사내 데이터베이스, 클라우드 저장소</dd></dl>
+          </li>
+          <li>
+            <div class="lv-head"><span class="lv-step"></span><span class="lv-no">LEVEL 3</span><span class="lv-name">AI 연동 · 자동화</span></div>
+            <dl class="lv-cell q"><dt>자가 진단</dt><dd>여러 부서의 AI 시스템이 이어져 복잡한 업무를 처리하나요?</dd></dl>
+            <dl class="lv-cell"><dt>핵심 활동</dt><dd>여러 AI 모델을 엮은 업무 자동화</dd></dl>
+            <dl class="lv-cell"><dt>얻는 것</dt><dd>반복 업무의 자동화, 생산성 향상</dd></dl>
+            <dl class="lv-cell"><dt>주요 기술</dt><dd>워크플로 자동화, API 연동, 멀티 에이전트</dd></dl>
+            <dl class="lv-cell"><dt>필요한 기반</dt><dd>API 게이트웨이, 통합 플랫폼</dd></dl>
+          </li>
+          <li>
+            <div class="lv-head"><span class="lv-step"></span><span class="lv-no">LEVEL 4</span><span class="lv-name">AI 에이전트</span></div>
+            <dl class="lv-cell q"><dt>자가 진단</dt><dd>AI가 사람의 개입 없이 특정 업무를 스스로 끝내나요?</dd></dl>
+            <dl class="lv-cell"><dt>핵심 활동</dt><dd>스스로 업무를 처리하는 AI 에이전트 개발</dd></dl>
+            <dl class="lv-cell"><dt>얻는 것</dt><dd>사람은 판단이 필요한 고부가가치 업무에 집중</dd></dl>
+            <dl class="lv-cell"><dt>주요 기술</dt><dd>자율 에이전트, 자율 의사결정</dd></dl>
+            <dl class="lv-cell"><dt>필요한 기반</dt><dd>고성능 컴퓨팅, 보안 체계</dd></dl>
+          </li>
+          <li>
+            <div class="lv-head"><span class="lv-step"></span><span class="lv-no">LEVEL 5</span><span class="lv-name">AI 기반 사업 모델</span></div>
+            <dl class="lv-cell q"><dt>자가 진단</dt><dd>AI로 새 시장을 열었거나 열 계획이 있나요?</dd></dl>
+            <dl class="lv-cell"><dt>핵심 활동</dt><dd>AI를 활용한 새 사업 모델 발굴</dd></dl>
+            <dl class="lv-cell"><dt>얻는 것</dt><dd>새 성장 동력, 시장 경쟁력</dd></dl>
+            <dl class="lv-cell"><dt>주요 기술</dt><dd>AI 기반 서비스와 사업 모델</dd></dl>
+            <dl class="lv-cell"><dt>필요한 기반</dt><dd>자체 데이터센터나 고성능 클라우드</dd></dl>
+          </li>
+        </ol>
+        <p class="levels-note">단계마다 질문 하나로 조직이 자기 단계를 확인합니다. <b>1~3단계는 정해진 과정으로 바로 운영하고, 4단계부터는 기업의 인프라에 맞춰 과정을 따로 설계</b>하도록 나눴습니다.</p>
+        <p class="tools">고객사 제안용으로 설계한 틀을 이 페이지에 맞게 다시 정리했습니다.</p>
       </div>
     </div>
   </div>
